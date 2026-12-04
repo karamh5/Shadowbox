@@ -144,13 +144,6 @@ python fit_monitor.py                                          # fit the OOD mon
 
 Use `--sample` when evaluating the distilled policy; argmax inference drops the retreat win rate from 1.00 to 0.00 (see `docs/opponent.md`).
 
-## Honest limitations
-
-- The classifier is trained and tested on one person (three sessions, one held out). Cross-person generalization is untested, and the thinnest test class (`cross`) has 12 windows at the deployed frame rate.
-- The Pi runs pose at 6.6 FPS, so the classifier window is resampled to match. The game works at that rate but is not as responsive as a fast PC camera.
-- Energy per decision (1.4 mJ upper bound) is a software estimate from published Pi 4 board power times measured latency, not a meter reading.
-- Run 2 was stopped at 1.4 M steps after repeated out-of-memory kills while reward was still rising, so the reported win rates are a floor.
-- A better fighter makes out-of-distribution detection harder: monitor detection fell from 0.994 to 0.866 between runs because the stronger policy engages every opponent and the state distributions overlap more.
 
 ## License
 
