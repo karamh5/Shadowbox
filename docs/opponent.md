@@ -189,11 +189,3 @@ Self-play pits the counter-puncher against a copy of itself. **Neither copy ever
 This is the **same root cause as §3**, now in its starkest form. Stage 1 hid the problem because one of three bots happened to walk into the agent's hook. Self-play removes that crutch and the policy has nothing left.
 
 **For the report this is a stronger result than a tidy ELO curve.** "Self-play ELO rose from 1200 to 1350" would say little. "Self-play collapsed to a zero-variance stalemate, which is exactly what the reward function's −0.0002 time cost predicts, and here is the arithmetic" demonstrates that the reward, not the algorithm, is the thing that needed designing.
-
-### A practical note: the run was killed once for memory
-
-The first self-play attempt at `--num-envs=4` was killed by the OS for low memory (four 173 MB Unity players plus the Editor plus the trainer). Re-launched at `--num-envs=2`, which fits in the ~3.3 GB free and runs at ~350 env steps/second. If you re-run this, use 2 envs while the Editor is open, or close the Editor and use 4.
-
-⚠️ **Note for reproducing stage 1:** configuring self-play set `Fighter_A.randomiseBots = false` in `Training.unity`. To re-run the bots-vs-agent stage, set it back to `true` and remove the agent from `Fighter_B1`. Stage 1's artefacts are already saved under `results\ppo_bots_01\`, so nothing is lost.
-
----
