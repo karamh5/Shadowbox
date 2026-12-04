@@ -1,0 +1,16 @@
+# Edge runtime (pi/) and training (pose/, opponent/)
+numpy
+scipy
+scikit-learn
+matplotlib
+opencv-python
+mediapipe
+onnx
+onnxruntime
+psutil
+torch
+mlagents-envs
+# TFLite runtime: use ai-edge-litert on the Pi (tflite_runtime on older setups)
+ai-edge-litert
+# Full ML-Agents trainer, only needed to retrain the opponent:
+# mlagents

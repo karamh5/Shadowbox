@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+miniconda/
+
+# Raw recordings and regenerable training data
+pose/data/
+opponent/data/
+opponent/results/*/
+/results/
+
+# Large or licensed Unity assets (see docs/assets.md)
+game/Assets/Characters/
+game/Assets/Characters.meta
+game/Assets/Animations/
+game/Assets/Animations.meta
+game/Assets/ThirdParty/
+game/Assets/ThirdParty.meta
+game/Assets/Audio/
+game/Assets/Audio.meta
+game/Assets/Models/
+game/Assets/Models.meta
+game/Assets/Screenshots/
+game/Assets/Screenshots.meta
+
+# Unity generated
+game/[Ll]ibrary/
+game/[Tt]emp/
+game/[Oo]bj/
+game/[Bb]uild/
+game/[Bb]uilds/
+game/[Ll]ogs/
+game/[Uu]ser[Ss]ettings/
+game/*.csproj
+game/*.sln
+game/*.slnx
+game/.vs/
+game/rtt_log.csv
+game/match_log.csv
+
+# Standalone training builds
+build/

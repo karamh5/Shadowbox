@@ -1,0 +1,4 @@
+variant,agreement_with_teacher,latency_us_this_machine,size_kb
+fp32,0.468,44.9,27.2
+ptq_int8,0.466,53.7,10.6
+qat_int8,0.470,72.4,30.8
