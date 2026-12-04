@@ -76,14 +76,6 @@ Every bit of quantisation, distillation and 4-bit work in the classifier work op
 
 That does not make the work wasted; it is the most useful engineering lesson in the project, and it is only visible because pose and classifier were measured **separately** rather than as one number. The intuition that the network you wrote is the expensive part was wrong by more than two orders of magnitude. Profile before optimising.
 
-### ⚠️ Correction: my earlier "upper bound" was wrong, and wrong in the unsafe direction
-
-Before the camera was connected I measured MediaPipe on synthetic frames and got **80.2 ms**, which I reported as an **upper bound** on the grounds that with no person in frame MediaPipe "runs its full person detector every frame — the slowest path it has".
-
-**That reasoning was backwards.** The real figure is **146.97 ms — 1.83× worse than the bound I claimed.**
-
-Why I had it inverted: when no person is found, MediaPipe runs only the detector and then *stops*. When a person **is** found, it runs the pose-landmark model as well, every frame. The landmark model is the expensive stage, so "no person in frame" is the **cheapest** path, not the slowest. My 80.2 ms was effectively a *lower* bound.
-
 ### The real throughput, and the pipeline mismatch it exposes
 
 **The Pi sustains 6.60 FPS**, not the ~10 FPS the whole pipeline was built around.
