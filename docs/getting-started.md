@@ -1,4 +1,4 @@
-# SHADOWBOX — how to change things, in plain steps
+# SHADOWBOX — how to make changes
 
 Everything here is done in the Unity Editor with the **Show** scene open
 (`Assets\Scenes\Show.unity`). Nothing here needs code.
