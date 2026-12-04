@@ -13,7 +13,7 @@ Measured 2026-12-02 over SSH on the real device. Raw JSON: `logs/pose_benchmark.
 | `vcgencmd get_throttled` | **`0x0`** — never throttled, so these are clean numbers, not thermally capped ones |
 | Temperature during the run | 48.7 °C |
 | onnxruntime | 1.32.0 |
-| ai_edge_litert (TFLite) | 2.4.1 — **installed by me today**; the Pi had no TFLite runtime at all |
+| ai_edge_litert (TFLite) | 2.4.1 — the Pi had no TFLite runtime at all |
 | mediapipe | 0.10.14 — same version as the laptop that produced the training data ✅ |
 | numpy | 1.26.4 — same as the laptop ✅ |
 | `features.py` | md5 `327ddba…` — **verified byte-identical to the laptop copy** before benchmarking |
