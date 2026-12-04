@@ -90,48 +90,7 @@ opponent fights at full speed.
 
 ---
 
-## 2. Use your own MP3 for the entrance and the in-game music
-
-### Step 1 — get the file in
-
-1. Make a folder: `game\Assets\Audio\` (right-click in the Project panel → **Create → Folder**).
-2. Drag your `.mp3` files into it from Windows Explorer. Unity imports them automatically.
-
-> **Use music you are allowed to use.** Anything you did not make or license cannot go in a repo you
-> push publicly, and the project rule in `Licenses.md` is that every asset gets a source and a
-> licence written down. Free options that are safe: **Incompetech** (Kevin MacLeod, CC-BY — credit
-> required), **Free Music Archive** (filter to CC), **Pixabay Music** (no attribution needed),
-> **YouTube Audio Library**. Add a row to `docs\Licenses.md` for each track you use.
-
-### Step 2 — set the import settings (do this or long tracks eat RAM)
-
-Click the mp3 in the Project panel, then in the Inspector:
-
-- **Load Type** → `Streaming` (for anything over ~15 seconds)
-- **Compression Format** → `Vorbis`
-- Click **Apply**
-
-### Step 3 — plug them in
-
-1. Click the **`Show`** object in the Hierarchy (it has the `ShowBuilder` component).
-2. In the Inspector find these three slots and drag an mp3 onto each one you want:
-
-| Slot | When it plays |
-|---|---|
-| **`Song You`** | Your entrance — plays during *your* walk-out |
-| **`Song Opponent`** | The opponent's entrance walk-out |
-| **`Music In Game`** | Loops in the background during the rounds |
-
-Leave a slot empty to keep the built-in synthesised music for that one. You can fill just one.
-
-3. Press **Play**.
-
-**Volume:** `GameAudio.volume` is `0.9` by default. Entrance songs play at 0.9 of that and the
-in-game loop at 0.7, and both automatically duck to about half when the commentator talks.
-
----
-
-## 3. Other things you might want to change
+## 2. Other things you might want to change
 
 | What | Where | Field |
 |---|---|---|
