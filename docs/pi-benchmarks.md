@@ -109,17 +109,3 @@ This matters beyond the report, because three things were deliberately aligned a
 All three rates agree at ~10 Hz, which is not a coincidence — the training decision period was chosen to match what the Pi can actually deliver. The pose stage is the binding constraint and always was.
 
 ---
-
-## 4. What is still missing
-
-| | status |
-|---|---|
-| Classifier latency, ONNX vs TFLite, on ARM | ✅ done |
-| Pose vs classifier split | ⚠️ **upper bound only** — needs a camera on the Pi |
-
-### A note on the energy estimate
-
-`benchmark.py` takes `--idle-w` and `--full-w` and computes
-`energy = (P_idle + (P_full − P_idle) × 0.25 × util) × latency`.
-
-I will **not** invent those wattages. They must either be measured with a USB power meter or cited from a published Pi 4 figure, and the report should say which. An energy number derived from a guessed wattage is not a measurement, and the 0.25 factor (one busy core out of four) is itself an approximation that needs stating.
