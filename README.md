@@ -1,6 +1,13 @@
-# SHADOWBOX
+<p align="center"><img src="assets/banner.svg" alt="SHADOWBOX" width="100%"></p>
 
-**Box a video game with your body. The opponent is a reinforcement-learning agent small enough to run on a Raspberry Pi.**
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-ffb347?style=for-the-badge&logo=python&logoColor=0b0d10&labelColor=14181d" alt="Python">
+  <img src="https://img.shields.io/badge/Unity-ffb347?style=for-the-badge&logo=unity&logoColor=0b0d10&labelColor=14181d" alt="Unity">
+  <img src="https://img.shields.io/badge/Raspberry_Pi-ffb347?style=for-the-badge&logo=raspberrypi&logoColor=0b0d10&labelColor=14181d" alt="Raspberry Pi">
+  <img src="https://img.shields.io/badge/TensorFlow_Lite-ffb347?style=for-the-badge&logo=tensorflow&logoColor=0b0d10&labelColor=14181d" alt="TensorFlow Lite">
+</p>
+
+<h3 align="center">The opponent is a reinforcement-learning agent small enough to run on a Raspberry Pi.</h3>
 
 ![SHADOWBOX demo: webcam with detected punch on the left, the Unity game on the right](assets/demo.gif)
 
