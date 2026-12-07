@@ -1,4 +1,4 @@
-# SHADOWBOX: full results
+# Shadowbox: full results
 
 All figures measured on the real hardware between 2026-12-02 and 2026-12-03.
 Supporting detail: `punch-classifier.md`, `opponent.md`, `pi-benchmarks.md`, `safety-monitor.md`.

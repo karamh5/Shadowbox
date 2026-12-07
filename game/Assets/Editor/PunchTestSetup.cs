@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// SHADOWBOX > Punch Test Ground
+// Shadowbox > Punch Test Ground
 // Builds Assets/Scenes/PunchTest.unity as a COPY of the Show scene with the show switched off:
 // no crowd, entrance or loading screen, a dummy that stands still, and a panel listing every punch
 // the camera link delivers. Show.unity and Training.unity are never saved or changed.
@@ -11,10 +11,10 @@ public static class PunchTestSetup
     const string Source = "Assets/Scenes/Show.unity";
     const string Target = "Assets/Scenes/PunchTest.unity";
 
-    [MenuItem("SHADOWBOX/Punch Test Ground")]
+    [MenuItem("Shadowbox/Punch Test Ground")]
     static void Build()
     {
-        if (EditorApplication.isPlaying) { Debug.LogWarning("Stop Play mode first, then run SHADOWBOX > Punch Test Ground."); return; }
+        if (EditorApplication.isPlaying) { Debug.LogWarning("Stop Play mode first, then run Shadowbox > Punch Test Ground."); return; }
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
         var scene = EditorSceneManager.OpenScene(Source, OpenSceneMode.Single);
@@ -50,7 +50,7 @@ public static class PunchTestSetup
             Debug.LogError("PunchTest: could not save " + Target);
     }
 
-    [MenuItem("SHADOWBOX/Open Main Game (Show scene)")]
+    [MenuItem("Shadowbox/Open Main Game (Show scene)")]
     static void OpenMain()
     {
         if (EditorApplication.isPlaying) { Debug.LogWarning("Stop Play mode first."); return; }

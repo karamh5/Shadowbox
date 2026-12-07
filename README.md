@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="SHADOWBOX" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Shadowbox" width="100%"></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-ffb347?style=for-the-badge&logo=python&logoColor=white&labelColor=14181d" alt="Python">
@@ -9,13 +9,13 @@
 
 <h3 align="center">The opponent is a reinforcement-learning agent small enough to run on a Raspberry Pi.</h3>
 
-![SHADOWBOX demo: webcam with detected punch on the left, the Unity game on the right](assets/demo.gif)
+![Shadowbox demo: webcam with detected punch on the left, the Unity game on the right](assets/demo.gif)
 
-SHADOWBOX turns a webcam into a boxing controller. You shadowbox in front of a camera, a pose model reads your body, a tiny neural network classifies each punch, and your fighter throws it in a Unity 3D boxing game. The fighter across the ring is controlled by a PPO policy that was trained with reinforcement learning, distilled to a 24-64-64-16 network, and quantized to INT8 (10.6 KB). It runs on a Raspberry Pi 4, with an out-of-distribution monitor that hands control to a scripted guard when the human plays in a way the policy never saw.
+Shadowbox turns a webcam into a boxing controller. You shadowbox in front of a camera, a pose model reads your body, a tiny neural network classifies each punch, and your fighter throws it in a Unity 3D boxing game. The fighter across the ring is controlled by a PPO policy that was trained with reinforcement learning, distilled to a 24-64-64-16 network, and quantized to INT8 (10.6 KB). It runs on a Raspberry Pi 4, with an out-of-distribution monitor that hands control to a scripted guard when the human plays in a way the policy never saw.
 
 ## Why this project
 
-Deploying a learned controller on a small device raises three problems at once: it has to be small, fast and safe. SHADOWBOX is a complete loop that exercises all three on real hardware, with a human in it:
+Deploying a learned controller on a small device raises three problems at once: it has to be small, fast and safe. Shadowbox is a complete loop that exercises all three on real hardware, with a human in it:
 
 1. **Perception.** Webcam, MediaPipe pose, and a 1D-CNN punch classifier (7 classes) quantized to an 8.8 KB INT8 model.
 2. **Decision.** A PPO policy trained in Unity ML-Agents, distilled and quantized, deciding 10 times per second.

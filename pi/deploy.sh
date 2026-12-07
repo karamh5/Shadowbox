@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
-#  SHADOWBOX - deploy to the Raspberry Pi and run the Part 4 benchmarks.
+#  Shadowbox - deploy to the Raspberry Pi and run the Part 4 benchmarks.
 #
 #  Run from Git Bash on the laptop, from anywhere:
 #      bash "pi/deploy.sh"
@@ -24,7 +24,7 @@ set -u
 
 PI="${PI_HOST:-pi@raspberrypi.local}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-REMOTE="~/shadowbox/pi"
+REMOTE="~/projects/Shadowbox/pi"
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=10 $PI"
 
 say() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
@@ -76,7 +76,7 @@ fi
 
 # ---------------------------------------------------------------- 3. deps
 say "3. Python packages on the Pi"
-$SSH "source ~/shadowbox/.venv311/bin/activate 2>/dev/null || source ~/.venv311/bin/activate 2>/dev/null
+$SSH "source ~/projects/Shadowbox/.venv311/bin/activate 2>/dev/null || source ~/.venv311/bin/activate 2>/dev/null
       python - <<'EOF'
 import importlib, sys
 print('  python', sys.version.split()[0])
@@ -92,16 +92,16 @@ EOF"
 
 echo
 echo "  If ai_edge_litert AND tflite_runtime are both missing, benchmark_tflite.py cannot run."
-echo "  Install with:  ssh $PI 'source ~/shadowbox/.venv311/bin/activate && python -m pip install ai-edge-litert psutil'"
+echo "  Install with:  ssh $PI 'source ~/projects/Shadowbox/.venv311/bin/activate && python -m pip install ai-edge-litert psutil'"
 
 # ---------------------------------------------------------------- 4. benchmarks
 say "4. Benchmarks"
 echo "  (a) TFLite INT8 classifier latency - no camera needed"
-$SSH "cd $REMOTE && . ~/shadowbox/.venv311/bin/activate && python benchmark_tflite.py models/student_int8.tflite" 2>&1 | sed 's/^/      /'
+$SSH "cd $REMOTE && . ~/projects/Shadowbox/.venv311/bin/activate && python benchmark_tflite.py models/student_int8.tflite" 2>&1 | sed 's/^/      /'
 
 echo
 echo "  (b) ONNX Runtime INT8 classifier latency - no camera needed"
-$SSH "cd $REMOTE && . ~/shadowbox/.venv311/bin/activate && python - <<'EOF'
+$SSH "cd $REMOTE && . ~/projects/Shadowbox/.venv311/bin/activate && python - <<'EOF'
 import time, numpy as np, onnxruntime as ort, os
 for m in ['models/student_ptq_int8.onnx', 'models/student_fp32.onnx']:
     if not os.path.exists(m): continue
@@ -116,7 +116,7 @@ EOF" 2>&1 | sed 's/^/      /'
 echo
 echo "  (c) Pose + classifier split - NEEDS A CAMERA ON THE PI"
 echo "      This is the required deliverable: pose time and classifier time measured separately."
-$SSH "cd $REMOTE && . ~/shadowbox/.venv311/bin/activate && timeout 180 python benchmark_pose.py --model models/student_ptq_int8.onnx --frames 300" 2>&1 | sed 's/^/      /'
+$SSH "cd $REMOTE && . ~/projects/Shadowbox/.venv311/bin/activate && timeout 180 python benchmark_pose.py --model models/student_ptq_int8.onnx --frames 300" 2>&1 | sed 's/^/      /'
 
 say "5. Bringing results back"
 mkdir -p "$ROOT/logs"

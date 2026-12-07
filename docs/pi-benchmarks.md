@@ -9,7 +9,7 @@ Measured 2026-12-02 over SSH on the real device. Raw JSON: `logs/pose_benchmark.
 | Model | **Raspberry Pi 4 Model B Rev 1.4** |
 | CPU | Cortex-A72, **aarch64, 4 cores** |
 | RAM | 7,819 MB (8 GB) |
-| OS Python | 3.11.18, venv at `~/shadowbox/.venv311` |
+| OS Python | 3.11.18, venv at `~/projects/Shadowbox/.venv311` |
 | `vcgencmd get_throttled` | **`0x0`** — never throttled, so these are clean numbers, not thermally capped ones |
 | Temperature during the run | 48.7 °C |
 | onnxruntime | 1.32.0 |

@@ -412,9 +412,9 @@ public class Match : MonoBehaviour
         // wordmark, with a faint double behind it for weight
         var rT = new Rect(0, H * 0.30f, W, H * 0.16f);
         GUI.color = new Color(0.10f, 0.12f, 0.20f, 1f);
-        GUI.Label(new Rect(rT.x + 4f, rT.y + 4f, rT.width, rT.height), "SHADOWBOX", titleSt);
+        GUI.Label(new Rect(rT.x + 4f, rT.y + 4f, rT.width, rT.height), "Shadowbox", titleSt);
         GUI.color = Color.white;
-        GUI.Label(rT, "SHADOWBOX", titleSt);
+        GUI.Label(rT, "Shadowbox", titleSt);
 
         // hairlines either side of the bar
         float barW = W * 0.34f, barH = Mathf.Max(3f, H * 0.006f);

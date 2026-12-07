@@ -3,7 +3,7 @@ skeleton it found and the numbers behind every decision.
 
     python pc_preview.py
 
-A window appears titled "SHADOWBOX - what the Pi sees". Press q to close it.
+A window appears titled "Shadowbox - what the Pi sees". Press q to close it.
 
 The Pi must be running main.py with --stream-view.
 
@@ -24,8 +24,8 @@ import cv2
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--host", default="pi@raspberrypi.local")
-ap.add_argument("--remote-dir", default="~/shadowbox/pi")
-ap.add_argument("--venv", default="~/shadowbox/.venv311/bin/python")
+ap.add_argument("--remote-dir", default="~/projects/Shadowbox/pi")
+ap.add_argument("--venv", default="~/projects/Shadowbox/.venv311/bin/python")
 ap.add_argument("--fps", type=float, default=12.0)
 a = ap.parse_args()
 
@@ -55,7 +55,7 @@ def read_exactly(k):
 
 
 print("connecting to the Pi camera stream ... (press q in the window to quit)")
-win = "SHADOWBOX - what the Pi sees"
+win = "Shadowbox - what the Pi sees"
 cv2.namedWindow(win, cv2.WINDOW_NORMAL)
 cv2.resizeWindow(win, 960, 720)
 n = 0

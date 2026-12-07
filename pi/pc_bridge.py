@@ -16,8 +16,8 @@ import argparse, socket, subprocess, sys, threading, time
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--host", default="pi@raspberrypi.local")
-ap.add_argument("--remote-dir", default="~/shadowbox/pi")
-ap.add_argument("--venv", default="~/shadowbox/.venv311/bin/python")
+ap.add_argument("--remote-dir", default="~/projects/Shadowbox/pi")
+ap.add_argument("--venv", default="~/projects/Shadowbox/.venv311/bin/python")
 ap.add_argument("--pi-port", type=int, default=5105, help="loopback port on the Pi")
 ap.add_argument("--to-port", type=int, default=5005, help="port Unity listens on")
 a = ap.parse_args()

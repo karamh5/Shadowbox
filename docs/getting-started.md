@@ -1,4 +1,4 @@
-# SHADOWBOX — how to make changes
+# Shadowbox — how to make changes
 
 Everything here is done in the Unity Editor with the **Show** scene open
 (`Assets\Scenes\Show.unity`). Nothing here needs code.
@@ -46,13 +46,13 @@ You will now see this in the bottom-left corner while playing:
 ```
 # terminal 1 - the Pi (opens the camera)
 ssh <user>@<pi-host>.local
-source ~/shadowbox/.venv311/bin/activate
-cd ~/shadowbox/pi
+source ~/projects/Shadowbox/.venv311/bin/activate
+cd ~/projects/Shadowbox/pi
 python main.py --laptop 127.0.0.1 --port-out 5105 --clf models/student_ptq_int8.onnx --policy models/policy_ptq_int8.onnx --ood models/ood.json --speed-thr 0.693 --fallback auto
 ```
 
 ```
-# terminal 2 - the bridge, on your PC, from the shadowbox folder
+# terminal 2 - the bridge, on your PC, from the Shadowbox folder
 python pi\pc_bridge.py --host <user>@<pi-host>.local
 ```
 

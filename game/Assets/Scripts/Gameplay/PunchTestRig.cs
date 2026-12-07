@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 // Practice ground: your fighter, a dummy that stands still, and a live list of every punch the
 // camera link actually delivered to Unity. Built into PunchTest.unity by the menu command
-// SHADOWBOX > Punch Test Ground. Not used by the Show or Training scenes.
+// Shadowbox > Punch Test Ground. Not used by the Show or Training scenes.
 public class PunchTestRig : MonoBehaviour
 {
     PiLink link; Match match; int seen;
